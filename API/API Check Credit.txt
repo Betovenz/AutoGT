@@ -1,0 +1,32 @@
+curl 'https://aisandbox-pa.googleapis.com/v1/credits?key=AIzaSyBtrm0o5ab1c-Ec8ZuLcGt3oJAA5VWt3pY' \
+  -H 'accept: */*' \
+  -H 'accept-language: th,en;q=0.9' \
+  -H 'authorization: Bearer ya29.a0AT3oNZ-xoNsA7RHy3zZHUQPJxlsNi-HCmMo4aFtqCpA7AzcbCSW82ja9MHJ83u3qCjnlGkmazsAJiR6FbU4_3kvNNZ0FbuEmeGTYT8LZ9vvbrV1Ra4c7_bttXOmy2OqjFUbl3QzBagTyDNVn-fsYGJJdHjGw9gZyhXoFyMrec8w_UN5A0mC0Ni8yt4CNZ4rVmc1O3OP9ThSos1BdiJ7454NncaN28o7kNY5jWW61u_0C1oRr77eLho9vTUrFQdPpEdc7PpkGgmrWB3k52coFibLuT2Sh0xJQ4tcxLF6SZnZ4I1m0EP3Ugni26Ov8OMYZq2weYA5Jj4PruvGblfMOaY5IrvOaIeU0ZqbKHbZ_9JhTaCgYKAU4SARESFQHGX2MiejFs7TMSvIzktYfSprcO5A0371' \
+  -H 'dnt: 1' \
+  -H 'origin: https://labs.google' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://labs.google/' \
+  -H 'sec-ch-ua: "Google Chrome";v="149", "Chromium";v="149", "Not)A;Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-site: cross-site' \
+  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36' \
+  -H 'x-browser-channel: stable' \
+  -H 'x-browser-copyright: Copyright 2026 Google LLC. All Rights Reserved.' \
+  -H 'x-browser-validation: zyMeDuba02HE8LHzcfWdkJ+F6HE=' \
+  -H 'x-browser-year: 2026' \
+  -H 'x-client-data: CKmdygEIk6HLAQiFoM0BCI7NlDA='
+
+Json : 
+{
+  "credits": 900,
+  "userPaygateTier": "PAYGATE_TIER_ONE",
+  "sku": "G1_TIER1",
+  "serviceTier": "SERVICE_TIER_INTERMEDIATE",
+  "subscriptionCredits": 900
+}
+
+Fetch : "subscriptionCredits": 900 
+Resualt : เครดิตเเหลือ 900

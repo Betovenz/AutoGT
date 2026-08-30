@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "jobId": "#FJ-59648-01",
+  "mediaType": "image",
+  "updatedAt": "2026-07-26T23:19:47.924Z",
+  "payload": {
+    "action": "generate",
+    "mediaType": "image",
+    "mediaUrl": "https://flow-content.google/image/0349dd20-80c6-40cf-8922-dc5cc8126c88?Expires=1785129554&KeyName=labs-flow-prod-cdn-key&Signature=DWcz8LzELEeyM1vdE5IM0HUNiJY",
+    "localUrl": "/lib/media-core/flow-results/1785107986857--FJ-59648-01-image.png",
+    "resultUrl": "https://flow-content.google/image/0349dd20-80c6-40cf-8922-dc5cc8126c88?Expires=1785129554&KeyName=labs-flow-prod-cdn-key&Signature=DWcz8LzELEeyM1vdE5IM0HUNiJY",
+    "imageUrl": "/lib/media-core/flow-results/1785107986857--FJ-59648-01-image.png",
+    "videoUrl": "",
+    "saved": {
+      "ok": true,
+      "file": "C:\\Users\\Blue\\Documents\\AutoGT Pro\\lib\\media-core\\flow-results\\1785107986857--FJ-59648-01-image.png",
+      "url": "/lib/media-core/flow-results/1785107986857--FJ-59648-01-image.png"
+    },
+    "raw": {
+      "ok": true,
+      "mediaUrl": "https://flow-content.google/image/0349dd20-80c6-40cf-8922-dc5cc8126c88?Expires=1785129554&KeyName=labs-flow-prod-cdn-key&Signature=DWcz8LzELEeyM1vdE5IM0HUNiJY",
+      "mediaType": "image",
+      "mediaId": "0349dd20-80c6-40cf-8922-dc5cc8126c88",
+      "workflowId": "9c4857af-d98e-4473-845f-cf07358c64b0",
+      "sceneId": "",
+      "width": 768,
+      "height": 1376,
+      "projectId": "68f53e84-9c1c-48e8-a1a5-74735c4c74f2",
+      "referenceImageIds": [
+        "365a7e52-a797-403a-b708-0a16a6acfc3f"
+      ],
+      "refRoot": "C:\\Users\\Blue\\Documents\\Aotutik\\original_exe\\e_before_build_extracted"
+    },
+    "mediaId": "0349dd20-80c6-40cf-8922-dc5cc8126c88",
+    "workflowId": "9c4857af-d98e-4473-845f-cf07358c64b0",
+    "sceneId": "",
+    "projectId": "68f53e84-9c1c-48e8-a1a5-74735c4c74f2",
+    "startImageMediaId": "",
+    "referenceImageIds": [
+      "365a7e52-a797-403a-b708-0a16a6acfc3f"
+    ],
+    "canExtend": false
+  }
+}

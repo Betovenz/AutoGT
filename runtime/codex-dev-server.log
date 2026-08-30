@@ -1,0 +1,160 @@
+
+> autogt-pro@0.1.0 dev
+> node server.js
+
+[2026-07-04T23:19:00.551Z] [info] [server] AutoGT Pro server booting { port: 8788 }
+AutoGT Pro dev server
+http://127.0.0.1:8788
+Watching: C:\Users\Blue\Documents\AutoGT Pro
+[2026-07-04T23:19:27.229Z] [info] [extension] WebSocket connected { sockets: 1 }
+[2026-07-05T00:03:38.176Z] [warn] [flow:ui] ล้าง Queue Process แล้ว { cleared: 14 }
+[2026-07-05T00:03:51.611Z] [info] [api:tiktok] POST /api/tiktok/showcase/pull 
+[2026-07-05T00:03:51.611Z] [info] [extension] send command: pullProducts {
+  jobId: 'job_1783209831611_3c5a5c0b3dfd6',
+  timeoutMs: 180000,
+  keys: []
+}
+[2026-07-05T00:03:52.109Z] [info] [extension] status: pull {
+  jobId: 'job_1783209831611_3c5a5c0b3dfd6',
+  message: 'สแกน 6 · ใช้ได้ 6 (หน้า 1)',
+  progress: null
+}
+[2026-07-05T00:03:52.471Z] [info] [extension] ext.result: pullProducts { jobId: 'job_1783209831611_3c5a5c0b3dfd6', ok: true, error: '' }
+[2026-07-05T00:04:01.725Z] [info] [flow:ui] ย้าย Queue Items เข้า Queue Process 6/6 รายการ { moved: 6, selected: 6, queueProcessTotal: 6 }
+[2026-07-05T00:04:01.731Z] [info] [flow:ui] เริ่มรัน Queue ทั้งหมด 6 คิว { total: 6, queueProcess: 6, queueItems: 0 }
+[2026-07-05T00:04:01.731Z] [info] [flow:ui] เริ่มทำคิว {
+  jobId: '#FJ-41721-01',
+  status: 'queued',
+  productTitle: 'รองเท้ากีฬาซีรีส์ oxyflow แบรนด์ Steapex，รองเท้ากีฬาสำหรับผู้ชายและผู้หญิง，รองเท้าสำหรับการฝึกซ้อมแบบผสมผสาน，ใส่ได้ในฟิตเน， รองเท้าลำลองสำหรับออกกำลังกายและแฟชั่น，รองเท้าวิ่ง， เหมาะสำหรับการฝึกในร่ม， มีคุณสมบัติการระบายอากาศที่ยอดเยี่ยม'
+}
+[2026-07-05T00:04:01.751Z] [info] [flow:ui] Sending Flow image request {
+  endpoint: '/api/flow/generate',
+  jobId: '#FJ-41721-01',
+  mediaType: 'image',
+  productTitle: 'ͧҡҫ oxyflow ù Steapex，ͧҡѺм˭ԧ，ͧѺý֡Ẻҹ，㹿Ե， ͧͧѺ͡ѧῪ，ͧ， Ѻý֡， դسѵԡкҡȷʹ',
+  productImage: 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/025181d918ad4eceb8b9327a77fbe835~tplv-aphluv4xwc-resize-jpeg:300:300.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=5aca9457&shcp=9b759fb9&idc=my3&from=1523225687',
+  generatedImageUrl: '',
+  startImageMediaId: '',
+  sourceMediaId: '',
+  sceneId: '',
+  extendPosition: '',
+  projectId: '',
+  imageModel: 'NARWHAL',
+  videoModel: 'veo_3_1_i2v_lite',
+  aspect: 'portrait',
+  grokImageQuality: '',
+  grokResolution: '',
+  grokDuration: '',
+  promptPreview: 'Create a realistic UGC-style creator photo for product: ͧҡҫ oxyflow ù Steapex，ͧҡѺм˭ԧ，ͧѺý֡Ẻҹ，㹿Ե， ͧͧѺ͡ѧῪ，ͧ， Ѻý֡， դسѵԡкҡȷʹ\n' +
+    '\n' +
+    'Create a realistic UGC-style creator photo of a random Asian male or female naturally interacting with the product.\n' +
+    '\n' +
+    'IMPORTANT:\n' +
+    'The product must be clearly visible, recognizable, and easy to identify in the image.\n' +
+    'The product should occupy a noticeable portion of the frame and must NOT be obscured, cropped out, hidden, blurred, too small, or partially visible.\n' +
+    'The creator must physically hold, wear, use, or directly interact with the product naturally.\n' +
+    '\n' +
+    'Authentic creator lifestyle vibe, casual and realistic.\n' +
+    'Shot like natural smartphone photography with candid moment, impe...'
+}
+[2026-07-05T00:04:01.752Z] [info] [api:flow] POST /api/flow/generate 
+[2026-07-05T00:04:01.753Z] [info] [flow] Flow generate requested: image {
+  jobId: '#FJ-41721-01',
+  source: 'google_labs',
+  mode: 'tiktok-flow-video',
+  hasProductImage: true,
+  sceneCount: '1',
+  startImageMediaId: '',
+  sourceMediaId: '',
+  sceneId: ''
+}
+[2026-07-05T00:04:01.753Z] [info] [flow] Harvesting Google Labs session from extension 
+[2026-07-05T00:04:01.754Z] [info] [extension] send command: harvestLabs {
+  jobId: 'job_1783209841754_641be532240178',
+  timeoutMs: 45000,
+  keys: []
+}
+[2026-07-05T00:04:02.091Z] [info] [extension] ext.result: harvestLabs { jobId: 'job_1783209841754_641be532240178', ok: true, error: '' }
+[2026-07-05T00:04:02.091Z] [info] [flow] Google Labs session harvested {
+  cookieLength: 20246,
+  hasCookieInject: true,
+  labsCookieLength: 1652,
+  cookieMode: 'labs+google-sso'
+}
+[2026-07-05T00:04:02.091Z] [info] [flow] Minting image reCAPTCHA token 
+[2026-07-05T00:04:02.091Z] [info] [extension] send command: mintCaptcha {
+  jobId: 'job_1783209842091_96ce579d1f8538',
+  timeoutMs: 90000,
+  keys: [ 'siteKey', 'captchaAction' ]
+}
+[2026-07-05T00:04:02.595Z] [info] [extension] ext.result: mintCaptcha { jobId: 'job_1783209842091_96ce579d1f8538', ok: true, error: '' }
+[2026-07-05T00:04:02.596Z] [info] [flow] Image reCAPTCHA token received { hasToken: true }
+[2026-07-05T00:04:02.596Z] [info] [flow] Running AutoGT Pro Flow backend bridge {
+  mediaType: 'image',
+  hasStartImageMediaId: false,
+  hasSourceMediaId: false,
+  hasSceneId: false,
+  hasProjectId: false,
+  hasProductImage: true
+}
+[2026-07-05T00:04:03.564Z] [info] [flow:bridge] Flow bridge: requesting Google Labs access token {"cookieMode": "labs+google-sso"} 
+[2026-07-05T00:04:05.135Z] [info] [flow:bridge] Flow bridge: access token failed {"cookieMode": "labs+google-sso", "error": "session HTTP 431"} 
+[2026-07-05T00:04:05.135Z] [info] [flow:bridge] Flow bridge: requesting Google Labs access token {"cookieMode": "labs-only"} 
+[2026-07-05T00:04:06.296Z] [info] [flow:bridge] Flow bridge: access token ready {"cookieMode": "labs-only", "hasAccessToken": true, "cookieHeaderLength": 1318} 
+[2026-07-05T00:04:06.296Z] [info] [flow:bridge] Flow bridge: creating Google Flow project 
+[2026-07-05T00:04:07.552Z] [info] [flow:bridge] Flow bridge: project ready {"projectId": "9ab37513-8724-44ab-a31e-8ab4def70adf"} 
+[2026-07-05T00:04:07.766Z] [info] [flow:bridge] Flow bridge: uploading product reference image {"bytes": 13103, "projectId": "9ab37513-8724-44ab-a31e-8ab4def70adf"} 
+[2026-07-05T00:04:14.704Z] [info] [flow:bridge] Flow bridge: generating start image {"projectId": "9ab37513-8724-44ab-a31e-8ab4def70adf", "model": "NARWHAL", "aspect": "portrait", "hasReference": true} 
+[2026-07-05T00:04:55.961Z] [info] [flow:bridge] Flow bridge: image generation complete {"mediaId": "de8718d1-05b0-40ad-910f-26477841b5f3", "projectId": "9ab37513-8724-44ab-a31e-8ab4def70adf"} 
+[2026-07-05T00:04:56.042Z] [info] [flow] AutoGT Pro Flow backend bridge finished {
+  mediaType: 'image',
+  mediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  workflowId: '9a2872f5-8a6e-42dc-9c5e-6961eaa697df',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf',
+  referenceImageIds: [ 'b7b6ac07-714f-4ba7-acbd-d4c2d7cf212e' ]
+}
+[2026-07-05T00:04:57.213Z] [info] [flow] Flow media finalized for app {
+  jobId: '#FJ-41721-01',
+  mediaType: 'image',
+  hasMediaUrl: true,
+  hasLocalUrl: true,
+  mediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf',
+  savedError: ''
+}
+[2026-07-05T00:04:58.233Z] [info] [flow:ui] Recovered Flow image metadata for video {
+  jobId: '#FJ-41721-01',
+  generatedImageUrl: '/lib/media-core/flow-results/1783209896043--FJ-41721-01-image.png',
+  startImageMediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf'
+}
+[2026-07-05T00:04:58.242Z] [info] [flow:ui] Recovered Flow image metadata for video {
+  jobId: '#FJ-41722-02',
+  generatedImageUrl: '',
+  startImageMediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf'
+}
+[2026-07-05T00:04:58.252Z] [info] [flow:ui] Recovered Flow image metadata for video {
+  jobId: '#FJ-41722-03',
+  generatedImageUrl: '',
+  startImageMediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf'
+}
+[2026-07-05T00:04:58.261Z] [info] [flow:ui] Recovered Flow image metadata for video {
+  jobId: '#FJ-41723-04',
+  generatedImageUrl: '',
+  startImageMediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf'
+}
+[2026-07-05T00:04:58.270Z] [info] [flow:ui] Recovered Flow image metadata for video {
+  jobId: '#FJ-41723-05',
+  generatedImageUrl: '',
+  startImageMediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf'
+}
+[2026-07-05T00:04:58.279Z] [info] [flow:ui] Recovered Flow image metadata for video {
+  jobId: '#FJ-41723-06',
+  generatedImageUrl: '',
+  startImageMediaId: 'de8718d1-05b0-40ad-910f-26477841b5f3',
+  projectId: '9ab37513-8724-44ab-a31e-8ab4def70adf'
+}

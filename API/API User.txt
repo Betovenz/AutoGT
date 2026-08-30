@@ -1,0 +1,29 @@
+curl 'https://labs.google/fx/api/auth/session' \
+  -H 'accept: */*' \
+  -H 'accept-language: th,en;q=0.9' \
+  -H 'content-type: application/json' \
+  -b '_ga=GA1.1.1560522232.1775533097; _ga_5K7X2T4V16=GS2.1.s1778349652$o11$g0$t1778349698$j14$l0$h0; EMAIL=%22benztml%40gmail.com%22; _ga_X2GNH8R5NS=deleted; __Host-next-auth.csrf-token=53a1ef8720d9082945da7122e732e2281c59b59e276982f3899fc70549222a9f%7C059882f564903bbc759208bf97ece11f59e1f5afd852434dbc41c48485209813; __Secure-next-auth.callback-url=https%3A%2F%2Flabs.google%2Ffx%2Ftools%2Fflow; email=benztml%40gmail.com; _ga_TEFY0PFXC5=GS2.1.s1782662087$o9$g1$t1782662992$j16$l0$h0; _ga_X2GNH8R5NS=GS2.1.s1782662086$o11$g1$t1782662992$j16$l0$h2144822684; __Secure-next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..snub8EdBifadMo4v.1SKkYeyaY_px6oxPpBvru8ZaT6wW6PRmtUnGbRTelwtmggBnstUm8Hi6KPS_UBxZwbNU4mY1W6UhMZooHAx_6zBYDdRdKaaP18TBF2dAQHh2_vWEPvwA_gOlliDK5A16CZme6PV5hM2t-9v6jl2kaIpeAsKrO9iikRWOBxfVkr1rkn4pEVMN1jNXQB6pG8BSHRk44bOPvo0_nGyADiVKcsj2gJa4sYEb8OEbN-72fHsxuJ3Tn86qsFViKEVyo9g3yb3HiEsdyKNhKmvOH_7VfpjaB33KqyhrTXX-BubD_vIrjwV3UBnUzspndqzzp5FjhjQhmbJwR_i_atokr4JT4O5KHb_Wt6ilPJOs4aBG6GHPbbz50Z-mbGezxMUgyKjVOfGf_vtNm6dsJNQBPsUDAynXkS5U_SNAW84N3wl5YtVHxX2QkmxFTV5YZI3w9p8xluZZH5K5uW1qZBKrAJhBW2cb46_yHhrEXrKqRTKYR6UidfCfFmYdJamNnpgiV_ZGKGqCPEKpKlg40UcM80s6hGpnGEQ3gbNlrMJVGjBv_vsd1vnNCkgEyXwnRyC5vBDHnNt1v62qC9dIJrMzafc_pKSpMvB5fsKQAVb9zrZbK9keqtFuQJ1gicHXZH4YwU2PmMpa6VBY0rg3Dv8g1qjmw0qTfx0iN4b8e-zBTxmnOEDAHn5kHMVoYyYNckmQRxciNTzkKZ9YFuJE6qWsD07brWfhQ2B5kukB1V5b3lWzwpZKfyUtQ7r8TMclABKWdMpjZT61YlJgs0So4Fs56QSyhy9lSJOGrSRXN2KIrAxmuwWgC0l3kxzLt8lmp5kk6IpUq5PzG5TOcTA2bLn53cq7xc8vuqS69zhqqkiS-G7QQ-HI-MMoaHZe_VyPH-jISJPzfRojgjYshgwP5w4jXaWEp86e-LDpY8OytNEw1wGi6RhwLJgVn-uwhv-uLfmLBB39KdUr9I0dulNpBcnWqAjm2tyJ.tlSGyEcNXFWVmxYKIlHUkA' \
+  -H 'dnt: 1' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://labs.google/fx/th/tools/flow/project/add01298-c9fa-4fb6-8448-c733f1ab8dcb' \
+  -H 'sec-ch-ua: "Google Chrome";v="149", "Chromium";v="149", "Not)A;Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36'
+
+Json :
+{
+    "user": {
+        "name": "Pee Ta",
+        "email": "benztml@gmail.com",
+        "image": "https://lh3.googleusercontent.com/a/ACg8ocLHcSQB7EXc4kS4yqw_q_qiN8rDC9PY46Jur3l6PlWsJgtwL9zU=s96-c"
+    },
+    "expires": "2026-06-29T08:35:23.000Z",
+    "access_token": "ya29.a0AT3oNZ-xoNsA7RHy3zZHUQPJxlsNi-HCmMo4aFtqCpA7AzcbCSW82ja9MHJ83u3qCjnlGkmazsAJiR6FbU4_3kvNNZ0FbuEmeGTYT8LZ9vvbrV1Ra4c7_bttXOmy2OqjFUbl3QzBagTyDNVn-fsYGJJdHjGw9gZyhXoFyMrec8w_UN5A0mC0Ni8yt4CNZ4rVmc1O3OP9ThSos1BdiJ7454NncaN28o7kNY5jWW61u_0C1oRr77eLho9vTUrFQdPpEdc7PpkGgmrWB3k52coFibLuT2Sh0xJQ4tcxLF6SZnZ4I1m0EP3Ugni26Ov8OMYZq2weYA5Jj4PruvGblfMOaY5IrvOaIeU0ZqbKHbZ_9JhTaCgYKAU4SARESFQHGX2MiejFs7TMSvIzktYfSprcO5A0371"
+}
+
+Fetch : "name","email"
+Result : Pee Ta, Benztml@gmail.com

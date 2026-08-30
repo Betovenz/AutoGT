@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AutoGT Pro - Post TikTok (Web)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "on-surface": "#0b1c30",
+                        "surface-tint": "#5e5e5e",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "status-success": "#10B981",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary-fixed-variant": "#464744",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed": "#e3e3de",
+                        "secondary-fixed": "#ffe088",
+                        "border-subtle": "#E2E8F0",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#735c00",
+                        "status-warning": "#F59E0B",
+                        "on-tertiary-container": "#848480",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "status-error": "#EF4444",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#745c00",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#000000",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#1b1c19",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#848484",
+                        "surface-container": "#e5eeff",
+                        "outline": "#7e7576",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#e9c349",
+                        "tertiary-fixed-dim": "#c7c7c2",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary-fixed": "#241a00",
+                        "on-background": "#0b1c30",
+                        "inverse-primary": "#c6c6c6",
+                        "error-container": "#ffdad6",
+                        "surface-cream": "#FDFCF8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "sidebar-width": "260px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Noto Sans"],
+                        "body-lg": ["Noto Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Noto Sans"],
+                        "headline-md": ["Noto Sans"],
+                        "headline-lg-mobile": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Noto Sans', sans-serif; background-color: #FDFCF8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .card-shadow { box-shadow: 0px 4px 12px rgba(0,0,0,0.05); }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    </style>
+</head>
+<body class="bg-surface-cream text-on-surface h-screen overflow-hidden flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-on-background fixed top-0 w-full z-50 border-b border-border-subtle dark:border-outline-variant shadow-sm flex justify-between items-center h-16 px-margin-desktop">
+<div class="flex items-center gap-gutter">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">AutoGT Pro</span>
+<div class="hidden md:flex items-center gap-base">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1 active:scale-95 duration-150" href="#">TikTok Shop</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-all active:scale-95 duration-150 px-2 py-1 rounded" href="#">Shopee Shop</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-all active:scale-95 duration-150 px-2 py-1 rounded" href="#">Story Maker</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-all active:scale-95 duration-150 px-2 py-1 rounded" href="#">ADB Connect</a>
+</div>
+</div>
+<div class="flex items-center gap-base">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="bg-primary text-on-primary font-body-md text-body-md px-4 py-2 rounded-lg hover:bg-on-surface-variant transition-all active:scale-95 duration-150">Connect Account</button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-border-subtle object-cover ml-2" data-alt="A clean, professional portrait of a business user in a modern office setting. High contrast, sharp focus, suitable for an avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcXcEwXov6mQZW7ZUHXvxWqCJwRi-u_KeoWAOraljNXeW0NPlQP769216fk_-uoFks10998eRIRN82o7H4ioZGFfjHG0KpxGE_T8tRzC2WCFKP5iWsdfk0P-BbUHIw2MLE4o_1JMWJ5sMr-w143nPmoPn9pZSmwJLMkUcVWQVdKk8lQNYs7kDeaK_V29tuyrNITTI0JuuqWkoU0qRTWuk_4GEFQbVJcBQb2KwfGbmJLx_8_szORS-B"/>
+</div>
+</nav>
+<div class="flex flex-1 pt-16 h-full">
+<!-- SideNavBar -->
+<aside class="bg-surface-cream dark:bg-on-background fixed left-0 top-16 bottom-0 w-sidebar-width border-r border-border-subtle dark:border-outline-variant flex flex-col justify-between p-base z-40">
+<div>
+<div class="mb-gutter p-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-status-success" data-icon="check_circle">check_circle</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Unit Manager</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Operational Control</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+<span class="font-body-md text-body-md">Active Jobs</span>
+</a>
+<a class="flex items-center gap-base bg-secondary-container dark:bg-secondary-fixed-variant text-on-secondary-container dark:text-on-secondary-fixed rounded-lg px-margin-mobile py-2 border-l-4 border-secondary transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+<span class="font-body-md text-body-md font-semibold">Queue</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</nav>
+</div>
+<nav class="space-y-1 border-t border-border-subtle pt-base">
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-body-md text-body-md">Logs</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span class="font-body-md text-body-md">Downloads</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width flex-1 p-margin-desktop overflow-y-auto w-full max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="mb-gutter flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Post TikTok (Web)</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Configure and monitor automated TikTok publishing queues.</p>
+</div>
+<div class="flex gap-gutter">
+<div class="bg-surface p-base px-4 rounded-xl border border-border-subtle flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Jobs</span>
+<span class="font-headline-md text-headline-md font-bold" id="postTotalJobs">142</span>
+</div>
+<div class="bg-surface p-base px-4 rounded-xl border border-border-subtle flex flex-col items-end border-l-4 border-status-success">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Done</span>
+<span class="font-headline-md text-headline-md font-bold text-status-success" id="postDoneJobs">118</span>
+</div>
+<div class="bg-surface p-base px-4 rounded-xl border border-border-subtle flex flex-col items-end border-l-4 border-status-error">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Failed</span>
+<span class="font-headline-md text-headline-md font-bold text-status-error" id="postFailedJobs">4</span>
+</div>
+<div class="bg-surface p-base px-4 rounded-xl border border-border-subtle flex flex-col items-end border-l-4 border-secondary-container">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Queue</span>
+<span class="font-headline-md text-headline-md font-bold" id="postQueueCount">20</span>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Center Column: Clips & Queue (Span 8) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter">
+<!-- Clips Selection Box -->
+<section class="bg-surface rounded-xl border border-border-subtle p-gutter card-shadow hover:shadow-md transition-all">
+<div class="flex justify-between items-center mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface">Source Clips</h3>
+<div class="flex gap-base">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface text-on-surface border border-primary rounded-lg font-body-md text-body-md hover:bg-surface-container-low transition-all active:scale-95" id="postClipUploadBtn">
+<span class="material-symbols-outlined text-sm" data-icon="upload">upload</span> Upload file
+                                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-body-md text-body-md hover:bg-on-surface-variant transition-all active:scale-95" id="postClipPickBtn">
+<span class="material-symbols-outlined text-sm" data-icon="video_library">video_library</span> Pick Generated
+                                </button>
+</div>
+</div>
+<!-- Horizontal Scroll list of clips -->
+<div class="flex gap-base overflow-x-auto pb-2 scrollbar-hide mt-4" id="postClipList">
+<!-- Clip Item 1 -->
+<div class="min-w-[120px] bg-surface-cream rounded-lg border border-border-subtle p-2 relative group cursor-pointer border-l-4 border-secondary">
+<div class="w-full h-16 bg-cover bg-center rounded mb-2 border border-border-subtle" data-alt="A brightly lit e-commerce product shot of a sleek modern coffee maker on a clean marble counter. High contrast, professional studio lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB39FZz4QGFi8FalcxsaujOg9hmoYanfHIVxZdrJr1dKNFb4IwW8dTrAoKkCeAvQ8k2PHcTeMIHn5WvGdZ9vOHiYS7rjhjhfaD2j7gzBsVbpI8BeZ4YBLGS1ZTYCUrFZ7QVHVDteRVzQlPGOXwGSK9ydCN_nxFIJgwLzUUzvmWniNhUNmWzAsc7Jq1_pGGRps7nC1t9MlMxhO3_AB_1M7QezgoHunVmEuCj-_WUcHQwtMr1uE53Idc0')"></div>
+<p class="font-label-sm text-label-sm truncate">promo_v1.mp4</p>
+<span class="absolute top-1 right-1 bg-status-success text-on-primary rounded-full p-[2px]">
+<span class="material-symbols-outlined text-[12px]" data-icon="check">check</span>
+</span>
+</div>
+<!-- Clip Item 2 -->
+<div class="min-w-[120px] bg-surface-cream rounded-lg border border-border-subtle p-2 relative group cursor-pointer hover:border-outline transition-colors">
+<div class="w-full h-16 bg-cover bg-center rounded mb-2 border border-border-subtle" data-alt="Close up shot of fresh coffee beans being poured into a modern grinder. Warm lighting, shallow depth of field, premium aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBW-0PFnqwCA1FZpriH2_Ek68WGfbVHrokc8aUur8jRIxYp-3FvYdNWPp6EuMwhM-o-49jgLZ9oyAbKLW7-WgvyAPRCRoKwZDpYC62ums1aqbUg2K9q8qNtsb4V7I0SaRvD2bqS3QN52VLWlh_jOjgMUUIfcNmKl-MJx0j0RG33YJjabXf6jMA734tUDdjfCkFvT-UW3xRlx7CB41kLJaG4nWILSCmDNtdpbTfo-q7ewiLhQhQkQmZs')"></div>
+<p class="font-label-sm text-label-sm truncate">beans_pour.mp4</p>
+</div>
+</div>
+</section>
+<!-- Queue Table Section -->
+<section class="bg-surface rounded-xl border border-border-subtle p-gutter card-shadow flex-1 flex flex-col">
+<div class="flex justify-between items-center mb-gutter">
+<h3 class="font-headline-md text-headline-md text-on-surface">Publishing Queue</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-surface text-on-surface border border-border-subtle rounded font-body-md text-body-md hover:bg-surface-container-low transition-all" id="postAddQueueBtn">Add to Queue</button>
+<button class="px-3 py-1.5 bg-surface text-on-surface border border-border-subtle rounded font-body-md text-body-md hover:bg-surface-container-low transition-all" id="postRetryAllBtn">Retry All</button>
+<button class="px-3 py-1.5 bg-surface text-status-error border border-error-container rounded font-body-md text-body-md hover:bg-error-container transition-all" id="postClearQueueBtn">Clear</button>
+<div class="w-px h-6 bg-border-subtle mx-1 self-center"></div>
+<button class="px-3 py-1.5 bg-surface text-on-surface border border-border-subtle rounded font-body-md text-body-md hover:bg-surface-container-low transition-all flex items-center gap-1" id="postStopQueueBtn"><span class="material-symbols-outlined text-[16px]" data-icon="stop">stop</span> Stop</button>
+<button class="px-4 py-1.5 bg-primary text-on-primary rounded font-body-md text-body-md hover:bg-on-surface-variant transition-all flex items-center gap-1 shadow-sm" id="postRunQueueBtn"><span class="material-symbols-outlined text-[16px]" data-icon="play_arrow">play_arrow</span> Run</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-subtle text-on-surface-variant font-label-sm text-label-sm uppercase bg-surface-cream">
+<th class="py-2 px-3 font-medium">Job-ID</th>
+<th class="py-2 px-3 font-medium">Media</th>
+<th class="py-2 px-3 font-medium">Info</th>
+<th class="py-2 px-3 font-medium">Schedule</th>
+<th class="py-2 px-3 font-medium">Status</th>
+<th class="py-2 px-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1 Active -->
+<tr class="border-b border-border-subtle hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-3 font-label-sm text-label-sm text-on-surface-variant">#TK-9021</td>
+<td class="py-3 px-3">
+<div class="w-12 h-16 bg-cover bg-center border border-border-subtle rounded" data-alt="Thumbnail showing a sleek coffee maker on a marble counter. High contrast studio lighting." data-media="promo_v1.mp4" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA5_D-8kuSTcvw-qGnH_MjVYIlSm6Aqhb1H5Nd7TGR0BS3GF9cI7gsE8WTzFquk33eJqO9uYBeI1yhjrWkjk8uK2hpkISYMNMwOrx_3dGV1W93JLlNJ0DLjEDtH5adCU0IWe_GtxxULmwe9yQd3017flN5KOJCs0jF6yH6NRhMDUe81fDCESDR6oJL6dwYX3g5n-WUJblieYVJAQkL6QVuvA8y-6yf_FpRKabHP0D00Dw47Y1kscH3N')"></div>
+</td>
+<td class="py-3 px-3">
+<p class="font-body-md text-body-md font-semibold text-on-surface">promo_v1.mp4</p>
+<p class="font-body-md text-[12px] text-on-surface-variant">Prod: LuxBrew X1</p>
+</td>
+<td class="py-3 px-3 font-body-md text-body-md text-on-surface-variant">Now</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-1 bg-surface-container text-primary rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] animate-spin" data-icon="sync">sync</span> Processing
+                                            </span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" data-post-job-retry="TK-9021"><span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span></button>
+<button class="text-on-surface-variant hover:text-status-error transition-colors p-1" data-post-job-remove="TK-9021"><span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<!-- Row 2 Queue -->
+<tr class="border-b border-border-subtle bg-surface-cream hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-3 font-label-sm text-label-sm text-on-surface-variant">#TK-9022</td>
+<td class="py-3 px-3">
+<div class="w-12 h-16 bg-cover bg-center border border-border-subtle rounded" data-alt="Thumbnail showing coffee beans being poured into a grinder. Warm lighting." data-media="beans_pour.mp4" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHb-0bElBo-m09S5YxxPSKLKwDG6kf8GQZvhPBi54Pj0jStabiXUVXU77MV-3dHM-O0GiutQb8BMAn9zaL1UEiMYMgTI-2R3nIfk10EtgGL_xTfT_Jsp1Ucq2ajmj4UeOPnbzJ5oXg0y6D9ML10ubyCCuIofkEW1r_JcnN_HxKZFWQWFXOH2l2fmLA2tMXYVD1F7Nuu3x0JSRLbcmU1NlUrQbVhxAOVO0vKSN-ecNL28VVjgLUJG6o')"></div>
+</td>
+<td class="py-3 px-3">
+<p class="font-body-md text-body-md font-semibold text-on-surface">beans_pour.mp4</p>
+<p class="font-body-md text-[12px] text-on-surface-variant">Prod: LuxBrew X1</p>
+</td>
+<td class="py-3 px-3 font-body-md text-body-md text-on-surface-variant">14:30 (In 20m)</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> Queued
+                                            </span>
+</td>
+<td class="py-3 px-3 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" data-post-job-retry="TK-9022"><span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span></button>
+<button class="text-on-surface-variant hover:text-status-error transition-colors p-1" data-post-job-remove="TK-9022"><span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Sidebar: Settings (Span 4) -->
+<aside class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-surface rounded-xl border border-border-subtle p-gutter card-shadow h-full flex flex-col">
+<div class="flex justify-between items-center mb-gutter border-b border-border-subtle pb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Post Settings</h3>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<div class="flex-1 space-y-4 overflow-y-auto pr-2">
+<!-- Mode & Schedule -->
+<div class="space-y-3">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Publish Mode</label>
+<select class="w-full bg-surface-cream border border-border-subtle rounded-lg px-3 py-2 font-body-md text-body-md focus:border-primary focus:ring-0 outline-none transition-colors" id="postPublishMode">
+<option value="direct">Direct Publish</option>
+<option value="draft">Save to Drafts</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Schedule At</label>
+<input class="w-full bg-surface-cream border border-border-subtle rounded-lg px-3 py-2 font-body-md text-body-md focus:border-primary outline-none transition-colors" id="postScheduleAt" type="datetime-local"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Gap (Mins)</label>
+<input class="w-full bg-surface-cream border border-border-subtle rounded-lg px-3 py-2 font-body-md text-body-md focus:border-primary outline-none transition-colors" id="postScheduleGap" type="number" value="30"/>
+</div>
+</div>
+</div>
+<!-- Content -->
+<div class="space-y-3 border-t border-border-subtle pt-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Link Product</label>
+<select class="w-full bg-surface-cream border border-border-subtle rounded-lg px-3 py-2 font-body-md text-body-md focus:border-primary outline-none transition-colors" id="postProductSelect">
+<option value="">None</option>
+<option value="p1">LuxBrew X1 Coffee Maker</option>
+<option value="p2">Aero Blend Grinder Pro</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Caption Template</label>
+<textarea class="w-full bg-surface-cream border border-border-subtle rounded-lg px-3 py-2 font-body-md text-body-md focus:border-primary outline-none transition-colors resize-none" id="postCaptionTemplate" placeholder="Enter caption here... Use {product} for dynamic insertion." rows="3"></textarea>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Hashtags</label>
+<input class="w-full bg-surface-cream border border-border-subtle rounded-lg px-3 py-2 font-body-md text-body-md focus:border-primary outline-none transition-colors" id="postHashtags" placeholder="#coffee #tech" type="text"/>
+</div>
+</div>
+<!-- Toggles -->
+<div class="space-y-2 border-t border-border-subtle pt-4">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary border-border-subtle rounded focus:ring-0 cursor-pointer" id="postAiLabel" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">AI-generated label</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary border-border-subtle rounded focus:ring-0 cursor-pointer" id="postDisclose" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Disclosure</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary border-border-subtle rounded focus:ring-0 cursor-pointer" id="postYourBrand" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Your brand</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary border-border-subtle rounded focus:ring-0 cursor-pointer" id="postBrandedContent" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Branded content</span>
+</label>
+</div>
+</div>
+<div class="pt-4 border-t border-border-subtle mt-4">
+<button class="w-full py-2 bg-surface text-on-surface border border-primary rounded-lg font-headline-md text-body-md hover:bg-surface-container-low transition-all active:scale-95 flex justify-center items-center gap-2" id="postSaveSettingsBtn">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span> Save Settings
+                            </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

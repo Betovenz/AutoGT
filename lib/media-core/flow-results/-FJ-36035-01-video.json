@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "jobId": "#FJ-36035-01",
+  "mediaType": "video",
+  "updatedAt": "2026-07-05T21:26:22.880Z",
+  "payload": {
+    "action": "generate",
+    "mediaType": "video",
+    "mediaUrl": "https://flow-content.google/video/2d2567ec-01e6-42d7-a138-22f71a50356b?Expires=1783308385&KeyName=labs-flow-prod-cdn-key&Signature=80DDCDIyeuw2o6VhzLWQcmpAlGs",
+    "localUrl": "/lib/media-core/flow-results/1783286780416--FJ-36035-01-video.mp4",
+    "resultUrl": "https://flow-content.google/video/2d2567ec-01e6-42d7-a138-22f71a50356b?Expires=1783308385&KeyName=labs-flow-prod-cdn-key&Signature=80DDCDIyeuw2o6VhzLWQcmpAlGs",
+    "imageUrl": "",
+    "videoUrl": "https://flow-content.google/video/2d2567ec-01e6-42d7-a138-22f71a50356b?Expires=1783308385&KeyName=labs-flow-prod-cdn-key&Signature=80DDCDIyeuw2o6VhzLWQcmpAlGs",
+    "saved": {
+      "ok": true,
+      "file": "C:\\Users\\Blue\\Documents\\AutoGT Pro\\lib\\media-core\\flow-results\\1783286780416--FJ-36035-01-video.mp4",
+      "url": "/lib/media-core/flow-results/1783286780416--FJ-36035-01-video.mp4"
+    },
+    "raw": {
+      "ok": true,
+      "mediaUrl": "https://flow-content.google/video/2d2567ec-01e6-42d7-a138-22f71a50356b?Expires=1783308385&KeyName=labs-flow-prod-cdn-key&Signature=80DDCDIyeuw2o6VhzLWQcmpAlGs",
+      "mediaType": "video",
+      "mediaId": "2d2567ec-01e6-42d7-a138-22f71a50356b",
+      "workflowId": "",
+      "sceneId": "0909fd3f-8ec4-4aa5-b07f-8b9468d45aaf",
+      "width": null,
+      "height": null,
+      "projectId": "b486f76d-4f2c-4d16-a706-c8c9547c4f32",
+      "sourceMediaId": "6e7bee06-5485-4c4e-8614-837d99eb5b60",
+      "sourceSceneId": "0909fd3f-8ec4-4aa5-b07f-8b9468d45aaf",
+      "extendPosition": 1,
+      "referenceImageIds": [
+        "90a9b87c-3289-4832-aed3-ec42dd4069cb"
+      ],
+      "canExtend": true,
+      "refRoot": "C:\\Users\\Blue\\Documents\\Aotutik\\original_exe\\e_before_build_extracted"
+    },
+    "mediaId": "2d2567ec-01e6-42d7-a138-22f71a50356b",
+    "workflowId": "",
+    "sceneId": "0909fd3f-8ec4-4aa5-b07f-8b9468d45aaf",
+    "projectId": "b486f76d-4f2c-4d16-a706-c8c9547c4f32",
+    "startImageMediaId": "",
+    "referenceImageIds": [
+      "90a9b87c-3289-4832-aed3-ec42dd4069cb"
+    ],
+    "canExtend": true
+  }
+}

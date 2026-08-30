@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Post TikTok (Mobile) - AutoGT Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "status-error": "#EF4444",
+                        "surface-container": "#e5eeff",
+                        "primary-container": "#1b1b1b",
+                        "outline-variant": "#cfc4c5",
+                        "status-success": "#10B981",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#848484",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "border-subtle": "#E2E8F0",
+                        "status-warning": "#F59E0B",
+                        "background": "#f8f9ff",
+                        "secondary": "#735c00",
+                        "on-secondary-fixed-variant": "#574500",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary-fixed-variant": "#474747",
+                        "tertiary-fixed": "#e3e3de",
+                        "on-tertiary-fixed-variant": "#464744",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "inverse-surface": "#213145",
+                        "outline": "#7e7576",
+                        "tertiary": "#000000",
+                        "inverse-primary": "#c6c6c6",
+                        "on-secondary-fixed": "#241a00",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#4c4546",
+                        "tertiary-container": "#1b1c19",
+                        "on-secondary-container": "#745c00",
+                        "secondary-fixed-dim": "#e9c349",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-fixed": "#1b1b1b",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed-dim": "#c7c7c2",
+                        "secondary-container": "#fed65b",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error-container": "#93000a",
+                        "surface-cream": "#FDFCF8",
+                        "on-background": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#5e5e5e",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary-container": "#848480"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "base": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Noto Sans"],
+                        "headline-md": ["Noto Sans"],
+                        "headline-lg-mobile": ["Noto Sans"],
+                        "body-lg": ["Noto Sans"],
+                        "headline-lg": ["Noto Sans"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased overflow-hidden flex flex-col h-screen">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-on-background fixed top-0 w-full z-50 border-b border-border-subtle dark:border-outline-variant shadow-sm flex justify-between items-center h-16 px-margin-desktop">
+<div class="flex items-center gap-gutter">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">AutoGT Pro</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1 active:scale-95 duration-150" href="#">TikTok Shop</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150" href="#">Shopee Shop</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150" href="#">Story Maker</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150" href="#">ADB Connect</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-body-md hover:bg-on-surface transition-colors active:scale-95 duration-150">Connect Account</button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-border-subtle cursor-pointer hover:opacity-80 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB7f65Ua65fzdicrP65-CoRayF7DdiFwZt5r-b6ZpjEUfvq86RODZ59USk8nigjjRReeS22oWnc7pI4HxcceDTZ1bIbhsTq6jlnFFeiSy225srtUYq0EZA45m_b5Ew-eqNtBF4YjHV5_vseLEHoMXEJuLasRkbaKie-4Y178phChBcE8a7pDbkjruZci7BWZNx1tZR3SyB6vozPT65H8FmkeRX-3WHw8CRL4vBm0yyJquiP5hI6Vk0"/>
+</div>
+</nav>
+<!-- SideNavBar & Main Content Wrapper -->
+<div class="flex flex-1 pt-16 h-full w-full">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between w-sidebar-width h-[calc(100vh-64px)] p-base bg-surface-cream dark:bg-on-background border-r border-border-subtle dark:border-outline-variant fixed left-0 bottom-0 z-40 overflow-y-auto">
+<div>
+<div class="flex items-center gap-3 px-margin-mobile py-4 mb-4 border-b border-border-subtle">
+<div class="w-10 h-10 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">developer_board</span>
+</div>
+<div>
+<h2 class="font-body-md text-on-surface font-semibold">Unit Manager</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Operational Control</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+                        Active Jobs
+                    </a>
+<a class="flex items-center gap-base bg-secondary-container dark:bg-secondary-fixed-variant text-on-secondary-container dark:text-on-secondary-fixed rounded-lg px-margin-mobile py-2 border-l-4 border-secondary active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+                        Queue
+                    </a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                        Analytics
+                    </a>
+</nav>
+</div>
+<div class="mt-8 border-t border-border-subtle pt-4">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">terminal</span>
+                        Logs
+                    </a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">download</span>
+                        Downloads
+                    </a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-sidebar-width h-[calc(100vh-64px)] overflow-y-auto bg-background p-margin-mobile md:p-gutter flex flex-col gap-gutter">
+<!-- Header & Metrics Bar -->
+<div class="flex flex-col gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">ADB Automation</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-1">Post TikTok (Mobile)</h1>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Channels</span>
+<span class="font-headline-md text-headline-md text-on-surface" id="mobileChannelMetric">12</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Library Videos</span>
+<span class="font-headline-md text-headline-md text-on-surface" id="mobileVideoMetric">458</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-border-subtle shadow-sm flex flex-col border-l-4 border-l-secondary">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Queue</span>
+<span class="font-headline-md text-headline-md text-on-surface" id="mobileQueueMetric">34</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Errors</span>
+<span class="font-headline-md text-headline-md text-status-error" id="mobileErrorMetric">2</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-border-subtle shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">ADB Status</span>
+<div class="flex items-center gap-2 mt-1" id="mobileAdbStatus">
+<div class="w-2 h-2 rounded-full bg-status-success"></div>
+<span class="font-body-md text-body-md text-on-surface">Connected</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout for Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1">
+<!-- Left Column: Queue Management (Spans 7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex flex-col h-[700px]">
+<div class="p-4 border-b border-border-subtle flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Queue Management</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="bg-surface-container-low border border-border-subtle text-on-surface px-3 py-1.5 rounded-lg font-body-md hover:bg-surface-container-high transition-colors text-sm" id="mobileScanUploadsBtn">Scan Uploads</button>
+<button class="bg-surface-container-low border border-border-subtle text-on-surface px-3 py-1.5 rounded-lg font-body-md hover:bg-surface-container-high transition-colors text-sm" id="mobileRandomDistributeBtn">Random Distribute</button>
+<button class="bg-surface-container-low border border-border-subtle text-on-surface px-3 py-1.5 rounded-lg font-body-md hover:bg-surface-container-high transition-colors text-sm" id="mobileAutoRandomBtn">Auto random</button>
+<button class="bg-secondary text-on-secondary px-3 py-1.5 rounded-lg font-body-md hover:bg-on-secondary-fixed-variant transition-colors text-sm" id="mobileQueueSelectedBtn">Queue Selected</button>
+<button class="bg-surface-container-low border border-border-subtle text-on-surface px-3 py-1.5 rounded-lg font-body-md hover:bg-surface-container-high transition-colors text-sm" id="mobileQueueAllBtn">Queue All</button>
+</div>
+<div class="flex flex-wrap items-center gap-4 bg-surface px-3 py-2 rounded-lg border border-border-subtle">
+<div class="flex items-center gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Schedule:</label>
+<input class="bg-surface-container-lowest border border-border-subtle rounded px-2 py-1 text-sm focus:border-primary outline-none" type="datetime-local"/>
+</div>
+<div class="flex items-center gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Interval (min):</label>
+<input class="w-16 bg-surface-container-lowest border border-border-subtle rounded px-2 py-1 text-sm focus:border-primary outline-none" type="number" value="15"/>
+</div>
+<button class="bg-primary text-on-primary px-3 py-1 rounded font-body-md hover:bg-on-surface transition-colors text-sm">Set</button>
+<div class="ml-auto flex gap-2">
+<button class="bg-status-success text-white px-3 py-1.5 rounded-lg font-body-md hover:opacity-90 transition-opacity text-sm flex items-center gap-1" id="mobileStartAllBtn"><span class="material-symbols-outlined text-[16px]">play_arrow</span> Start All</button>
+<button class="bg-status-warning text-white px-3 py-1.5 rounded-lg font-body-md hover:opacity-90 transition-opacity text-sm flex items-center gap-1" id="mobileStopAllBtn"><span class="material-symbols-outlined text-[16px]">stop</span> Stop All</button>
+<button class="bg-surface-container-low border border-border-subtle text-status-error px-3 py-1.5 rounded-lg font-body-md hover:bg-error-container transition-colors text-sm" id="mobileClearQueueBtn">Clear</button>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-auto bg-surface-cream">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface sticky top-0 border-b border-border-subtle z-10">
+<tr>
+<th class="p-3 w-10"><input class="rounded border-border-subtle text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="font-label-sm text-label-sm text-on-surface-variant p-3 w-16">Thumb</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant p-3">Video Name</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant p-3">Product</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant p-3">Channel</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant p-3">Status</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant p-3 w-12 text-center">Action</th>
+</tr>
+</thead>
+<tbody class="text-sm border-b border-border-subtle">
+<!-- Dummy Row 1 -->
+<tr class="border-b border-border-subtle hover:bg-surface transition-colors">
+<td class="p-3"><input class="rounded border-border-subtle text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="p-3">
+<div class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center border border-border-subtle overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">smart_display</span>
+</div>
+</td>
+<td class="p-3 font-medium">promo_vid_01.mp4</td>
+<td class="p-3 text-on-surface-variant">Tech Gadget Pro</td>
+<td class="p-3">Device-A1</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface text-xs font-label-sm">Queued</span>
+</td>
+<td class="p-3 text-center">
+<button class="text-on-surface-variant hover:text-status-error transition-colors"><span class="material-symbols-outlined text-[20px]">close</span></button>
+</td>
+</tr>
+<!-- Dummy Row 2 -->
+<tr class="bg-surface-cream border-b border-border-subtle hover:bg-surface transition-colors">
+<td class="p-3"><input class="rounded border-border-subtle text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="p-3">
+<div class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center border border-border-subtle overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">smart_display</span>
+</div>
+</td>
+<td class="p-3 font-medium">review_part2.mp4</td>
+<td class="p-3 text-on-surface-variant">None</td>
+<td class="p-3">Device-B2</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-label-sm"><span class="material-symbols-outlined text-[12px] mr-1 animate-spin">sync</span>Running</span>
+</td>
+<td class="p-3 text-center">
+<button class="text-on-surface-variant hover:text-status-error transition-colors"><span class="material-symbols-outlined text-[20px]">close</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Channels & Library (Spans 5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-gutter h-[700px]">
+<!-- Channel Panel (Top Half) -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex flex-col h-1/2">
+<div class="p-4 border-b border-border-subtle">
+<div class="flex justify-between items-center mb-3">
+<h3 class="font-headline-md text-headline-md text-on-surface">ADB Channels</h3>
+<button class="text-sm bg-surface-container-low border border-border-subtle px-2 py-1 rounded hover:bg-surface-container-high flex items-center gap-1" id="mobileScanAdbBtn"><span class="material-symbols-outlined text-[16px]">refresh</span> Scan ADB</button>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<input class="rounded border-border-subtle text-primary focus:ring-primary" id="mobileHideOffline" type="checkbox"/>
+<label class="text-sm text-on-surface-variant" for="mobileHideOffline">Hide offline devices</label>
+</div>
+<form class="flex gap-2">
+<input class="flex-1 bg-surface border border-border-subtle rounded px-2 py-1 text-sm focus:border-primary outline-none" placeholder="Device Name" type="text"/>
+<input class="flex-1 bg-surface border border-border-subtle rounded px-2 py-1 text-sm focus:border-primary outline-none" placeholder="UDID" type="text"/>
+<button class="bg-primary text-on-primary px-3 py-1 rounded font-body-md hover:bg-on-surface transition-colors text-sm" type="button">Add</button>
+</form>
+</div>
+<div class="flex-1 overflow-auto p-2 bg-surface-cream">
+<!-- Channel List Item -->
+<div class="flex items-center justify-between p-2 mb-2 bg-surface-container-lowest border border-border-subtle rounded-lg hover:border-secondary transition-colors cursor-pointer border-l-4 border-l-status-success">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">smartphone</span>
+<div>
+<div class="font-body-md text-sm font-semibold">Device-A1</div>
+<div class="font-label-sm text-xs text-on-surface-variant">emulator-5554</div>
+</div>
+</div>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-label-sm">Idle</span>
+</div>
+<!-- Channel List Item -->
+<div class="flex items-center justify-between p-2 mb-2 bg-surface-container-lowest border border-border-subtle rounded-lg hover:border-secondary transition-colors cursor-pointer border-l-4 border-l-status-error opacity-75">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">smartphone</span>
+<div>
+<div class="font-body-md text-sm font-semibold">Device-B2</div>
+<div class="font-label-sm text-xs text-on-surface-variant">192.168.1.10:5555</div>
+</div>
+</div>
+<span class="text-status-error text-xs font-label-sm">Offline</span>
+</div>
+</div>
+</div>
+<!-- Library Panel (Bottom Half) -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex flex-col h-1/2">
+<div class="p-4 border-b border-border-subtle flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Final-File Library</h3>
+<div class="flex gap-2">
+<button class="text-sm text-on-surface-variant hover:text-primary transition-colors">Clear Sel.</button>
+<button class="text-sm bg-surface-container-low border border-border-subtle px-2 py-1 rounded hover:bg-surface-container-high flex items-center gap-1" id="mobileScanLibraryBtn"><span class="material-symbols-outlined text-[16px]">folder_open</span> Scan</button>
+</div>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-8 pr-3 py-1.5 bg-surface border border-border-subtle rounded text-sm focus:border-primary outline-none" placeholder="Search videos..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-auto p-2 bg-surface-cream grid grid-cols-2 gap-2 content-start">
+<!-- Library Item -->
+<div class="border border-border-subtle rounded-lg p-2 bg-surface-container-lowest hover:border-primary cursor-pointer group relative">
+<div class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<input class="rounded border-border-subtle text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="h-20 bg-surface-variant rounded mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">movie</span>
+</div>
+<div class="font-body-md text-xs truncate" title="promo_vid_01.mp4">promo_vid_01.mp4</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant mt-1">12.4 MB</div>
+</div>
+<!-- Library Item -->
+<div class="border border-border-subtle rounded-lg p-2 bg-surface-container-lowest hover:border-primary cursor-pointer group relative">
+<div class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<input class="rounded border-border-subtle text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="h-20 bg-surface-variant rounded mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">movie</span>
+</div>
+<div class="font-body-md text-xs truncate" title="review_part2.mp4">review_part2.mp4</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant mt-1">8.1 MB</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Log Section -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-4 font-label-sm text-xs relative h-32 overflow-hidden shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-2 border-b border-on-surface-variant pb-1">
+<span class="uppercase tracking-wider">System Log</span>
+<button class="text-on-primary-container hover:text-white transition-colors" title="Toggle Floating Log">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto font-mono flex flex-col gap-1" id="mobileLiveLogText">
+<div><span class="text-on-surface-variant">[10:42:01]</span> System initialized. ADB service running.</div>
+<div><span class="text-on-surface-variant">[10:42:05]</span> Scanned 12 channels successfully.</div>
+<div class="text-secondary-fixed"><span class="text-on-surface-variant">[10:43:10]</span> Distributing 5 items to queue...</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

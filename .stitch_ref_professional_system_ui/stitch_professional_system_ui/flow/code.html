@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AutoGT Pro - สร้างวิดีโอ Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Prompt:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-background": "#0b1c30",
+            "tertiary": "#000000",
+            "inverse-surface": "#213145",
+            "surface-container-high": "#dce9ff",
+            "on-primary-fixed-variant": "#474747",
+            "surface-tint": "#5e5e5e",
+            "outline-variant": "#cfc4c5",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffe088",
+            "secondary": "#735c00",
+            "on-primary-container": "#848484",
+            "tertiary-fixed-dim": "#c7c7c2",
+            "on-surface": "#0b1c30",
+            "surface": "#f8f9ff",
+            "on-secondary-fixed-variant": "#574500",
+            "surface-container-low": "#eff4ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#1b1c19",
+            "on-error": "#ffffff",
+            "status-success": "#10B981",
+            "inverse-primary": "#c6c6c6",
+            "status-warning": "#F59E0B",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#848480",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-highest": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "status-error": "#EF4444",
+            "surface-cream": "#FDFCF8",
+            "on-secondary-fixed": "#241a00",
+            "tertiary-fixed": "#e3e3de",
+            "primary": "#000000",
+            "surface-dim": "#cbdbf5",
+            "surface-container": "#e5eeff",
+            "primary-fixed-dim": "#c6c6c6",
+            "on-primary-fixed": "#1b1b1b",
+            "primary-fixed": "#e2e2e2",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#745c00",
+            "on-tertiary-fixed-variant": "#464744",
+            "border-subtle": "#E2E8F0",
+            "secondary-container": "#fed65b",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#e9c349",
+            "surface-variant": "#d3e4fe",
+            "primary-container": "#1b1b1b",
+            "on-surface-variant": "#4c4546",
+            "background": "#f8f9ff",
+            "tertiary-container": "#1b1c19",
+            "outline": "#7e7576",
+            "on-error-container": "#93000a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "base": "8px",
+            "margin-mobile": "16px",
+            "container-max": "1440px",
+            "margin-desktop": "32px",
+            "sidebar-width": "260px",
+            "gutter": "24px"
+          },
+          fontFamily: {
+            "headline-md": ["Noto Sans", "Prompt", "sans-serif"],
+            "label-sm": ["JetBrains Mono", "monospace"],
+            "headline-lg": ["Noto Sans", "Prompt", "sans-serif"],
+            "body-md": ["Noto Sans", "Prompt", "sans-serif"],
+            "body-lg": ["Noto Sans", "Prompt", "sans-serif"],
+            "headline-lg-mobile": ["Noto Sans", "Prompt", "sans-serif"]
+          },
+          fontSize: {
+            "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "headline-lg-mobile": ["22px", { lineHeight: "28px", fontWeight: "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body { background-color: theme('colors.background'); color: theme('colors.on-surface'); }
+    .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid theme('colors.border-subtle'); }
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    /* Hide scrollbar for cleaner look in specific areas if needed */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-on-background fixed top-0 w-full z-50 border-b border-border-subtle dark:border-outline-variant shadow-sm h-16 flex justify-between items-center px-margin-desktop">
+<div class="flex items-center gap-6">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface cursor-pointer" data-route="home">AutoGT Pro</div>
+<div class="hidden md:flex gap-6 h-full items-center">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed h-full flex items-center pt-[2px]" data-route="tiktok-shop" href="#tiktok-shop">TikTok Shop</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" data-route="shopee-shop" href="#shopee-shop">Shopee Shop</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" data-route="story-maker" href="#story-maker">Story Maker</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" data-route="adb-connect" href="#adb-connect">ADB Connect</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="search-box relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-container-low border border-border-subtle rounded-full text-sm focus:outline-none focus:border-primary w-64" placeholder="Search systems..." type="text">
+</div>
+<div class="flex items-center gap-2" data-extension-status="">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span class="font-label-sm text-label-sm text-status-success" data-extension-label="">Connected</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-medium hover:bg-surface-tint transition-colors active:scale-95 duration-150 text-sm hidden sm:block">Connect Account</button>
+<button class="icon-btn p-2 rounded-full hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-dim border border-border-subtle overflow-hidden avatar cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A minimalist abstract user avatar featuring geometric shapes in soft blue and grey tones, clean corporate aesthetic, modern UI placeholder." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOTVqXlEyShCwxR8YlttMjeB9TeUexzVrQ_UFQFJS0pDESgEGR0XEoWAdBNRvnc2jn_rvam1sIWh6d4_JB8nGYHjkpyvnPLEu3fYfb40Msh4OUMPyypAE8BissBvJReqvK6aYALyfPoTBeRV-l_jAfCzpRYZJwltz9b7TFcNXzz7Jwkk5MTjw3-dVHQaRp7pMVdnZrrCcmyKxk-PMxInGtdQUF7F0h_DdPTR_BKPGDCr7kTeV45KDE">
+</div>
+</div>
+</nav>
+<div class="flex flex-1 pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface-cream dark:bg-on-background fixed left-0 top-16 bottom-0 w-sidebar-width border-r border-border-subtle dark:border-outline-variant flex flex-col justify-between p-base z-40 hidden md:flex">
+<div>
+<div class="px-margin-mobile py-4 mb-2">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">TikTok Shop</div>
+<div class="text-xs text-on-surface-variant">Automation Unit</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" data-route="tiktok-shop" href="#tiktok-shop">
+<span class="material-symbols-outlined text-lg">shopping_bag</span>
+<span class="">ดึงสินค้าShowcase</span>
+</a>
+<a class="flex items-center gap-base bg-secondary-container dark:bg-secondary-fixed-variant text-on-secondary-container dark:text-on-secondary-fixed rounded-lg px-margin-mobile py-2 border-l-4 border-secondary transition-all active:translate-x-1 duration-200" data-route="tiktok-flow-video" href="#tiktok-flow-video">
+<span class="material-symbols-outlined text-lg">movie</span>
+<span class="font-medium">สร้างวิดีโอ Flow</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" data-route="tiktok-grok-video" href="#tiktok-grok-video">
+<span class="material-symbols-outlined text-lg">smart_toy</span>
+<span class="">สร้างวิดีโอ Grok</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" data-route="tiktok-remix-review" href="#tiktok-remix-review">
+<span class="material-symbols-outlined text-lg">auto_awesome</span>
+<span class="">Remixวิดีโอรีวิว</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" data-route="tiktok-post-web" href="#tiktok-post-web">
+<span class="material-symbols-outlined text-lg">public</span>
+<span class="">Post TikTok(Web)</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-lg transition-all active:translate-x-1 duration-200" data-route="tiktok-post-mobile" href="#tiktok-post-mobile">
+<span class="material-symbols-outlined text-lg">smartphone</span>
+<span class="">Post TikTok(มือถือ)</span>
+</a>
+</nav>
+</div>
+<div class="border-t border-border-subtle pt-4 space-y-1">
+<button class="w-full flex items-center gap-base text-on-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high rounded-lg transition-all" data-open-logs="">
+<span class="material-symbols-outlined text-lg">terminal</span>
+<span class="">Logs</span>
+</button>
+<a class="flex items-center gap-base text-on-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high rounded-lg transition-all" href="#downloads">
+<span class="material-symbols-outlined text-lg">download</span>
+<span class="">Downloads</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-margin-mobile py-2 hover:bg-surface-container-high rounded-lg transition-all" href="#settings">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span class="">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-[260px] p-gutter overflow-y-auto bg-background h-full">
+<div class="max-w-[1440px] mx-auto h-full flex flex-col gap-6">
+<!-- Header -->
+<header class="flex justify-between items-end pb-4 border-b border-border-subtle">
+<div>
+<div class="text-sm text-on-surface-variant mb-1 font-medium tracking-wide">Flow Video Generator</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">สร้างวิดีโอ Flow</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface rounded-full text-xs font-bold font-label-sm border border-outline-variant">TIKTOK MODE</span>
+</div>
+</header>
+<!-- 2-Column Dashboard Layout -->
+<div class="flex flex-col lg:flex-row gap-6 h-[calc(100%-80px)]">
+<!-- Left Column (Main) -->
+<div class="flex-1 flex flex-col gap-6 min-w-0">
+<!-- ภาพรวมคลิป (Clip Overview) -->
+<section class="glass-card rounded-xl p-5 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">tune</span>
+                  ภาพรวมคลิป
+                </h2>
+<button class="bg-secondary text-on-secondary px-4 py-1.5 rounded text-sm font-medium hover:bg-on-secondary-container transition-colors shadow-sm flex items-center gap-1" id="applyClipOverviewBtn">
+<span class="material-symbols-outlined text-sm">done_all</span>
+                  Setทุกคิว
+                </button>
+</div>
+<div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">รูปแบบตัวละคร</label>
+<div class="flex gap-1">
+<select class="flex-1 bg-surface-container-low border border-border-subtle rounded p-2 text-sm focus:border-primary focus:ring-0" id="clipCharacterStyle">
+<option>สมจริง (Realistic)</option>
+<option>อนิเมะ (Anime)</option>
+<option>3D การ์ตูน</option>
+<option value="custom">เพิ่มเอง...</option>
+</select>
+<!-- Button placeholder for custom delete, hidden by default -->
+<button class="hidden text-error p-2 hover:bg-error-container rounded" data-delete-option="clipCharacterStyle">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">ฉาก</label>
+<select class="bg-surface-container-low border border-border-subtle rounded p-2 text-sm focus:border-primary focus:ring-0" id="clipSceneStyle">
+<option>สตูดิโอสว่าง</option>
+<option>ห้องนั่งเล่นอบอุ่น</option>
+<option>โต๊ะทำงาน</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">ตัวละคร</label>
+<select class="bg-surface-container-low border border-border-subtle rounded p-2 text-sm focus:border-primary focus:ring-0" id="clipCharacter">
+<option>ผู้หญิงวัยรุ่น</option>
+<option>ผู้ชายวัยทำงาน</option>
+<option>ไม่ระบุ (สุ่ม)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">อารมณ์คลิป</label>
+<select class="bg-surface-container-low border border-border-subtle rounded p-2 text-sm focus:border-primary focus:ring-0" id="clipMood">
+<option>ตื่นเต้น / ขายของ</option>
+<option>รีวิวสบายๆ</option>
+<option>ปัญหา-ทางแก้</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">อารมณ์พูด</label>
+<select class="bg-surface-container-low border border-border-subtle rounded p-2 text-sm focus:border-primary focus:ring-0" id="clipVoiceMood">
+<option>ร่าเริง</option>
+<option>จริงจังน่าเชื่อถือ</option>
+<option>เป็นกันเอง</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Action Row & Queue Control -->
+<div class="flex justify-between items-center bg-surface-cream border border-border-subtle p-2 rounded-lg shadow-sm">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-surface-container font-label-sm text-on-surface rounded text-xs font-bold border border-outline-variant">QUEUE: 3 ITEMS</span>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 border border-outline text-on-surface rounded text-sm font-medium hover:bg-surface-container-highest transition-colors flex items-center gap-1" id="clearFlowQueueBtn">
+<span class="material-symbols-outlined text-sm">clear_all</span>
+                  ล้าง Queue
+                </button>
+<button class="px-4 py-1.5 bg-error text-on-error rounded text-sm font-medium hover:bg-on-error-container transition-colors flex items-center gap-1" id="stopFlowQueueBtn">
+<span class="material-symbols-outlined text-sm">stop</span>
+                  Stop
+                </button>
+<button class="px-4 py-1.5 bg-surface-tint text-on-tertiary rounded text-sm font-medium hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-1" id="pauseFlowQueueBtn">
+<span class="material-symbols-outlined text-sm">pause</span>
+                  Pause
+                </button>
+<button class="px-6 py-1.5 bg-primary text-on-primary rounded text-sm font-bold hover:bg-tertiary-container transition-colors shadow-md flex items-center gap-2" id="createFlowClipsBtn">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                  สร้างคลิป
+                </button>
+</div>
+</div>
+<!-- Queue Items List -->
+<div class="flex-1 overflow-y-auto space-y-3 pr-2 no-scrollbar">
+<!-- Item 1 -->
+<div class="bg-surface border border-border-subtle rounded-xl p-4 hover:shadow-md transition-shadow relative overflow-hidden group border-l-4 border-l-secondary">
+<div class="flex gap-4 items-start">
+<label class="flow-create-check mt-1 cursor-pointer">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface-cream" type="checkbox">
+</label>
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden border border-border-subtle bg-surface-container-lowest">
+<img alt="Product Image" class="w-full h-full object-cover" data-alt="A clean, highly detailed product photography shot of a sleek modern skincare serum bottle on a minimalist pedestal, bright soft lighting, crisp focus, white background, high-end e-commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCCjpJPlHw7WKI4WbWu0PvFUIpzOAXcCDZ7yWY7-_J9_01FmrHWmoiYxMPS8dbH0-fbFNcMt06-0pl7CwumzOmhUygPB-KCslNVfUfp4ZJ1laR2YMvnE1_PJ-WQJrpOHTpACjalKMrqUIKZMIhO5u8aKevCU5oPDVT86gihuWn_UXNmK--CDRuOZ9y6n_K_eqTgAOOO9iy6Muk0xwnOLwdRwCYTHbSkAZYK1ZX4nPdxUjuZ4CoQrLy">
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-1.5 py-0.5 bg-tertiary text-on-tertiary text-[10px] rounded font-bold uppercase tracking-wider">TikTok</span>
+<span class="text-xs font-label-sm text-outline">ID: TK-99210</span>
+</div>
+<h3 class="font-semibold text-on-surface text-sm truncate w-[300px]" title="เซรั่มบำรุงผิวหน้า Advanced Repair Serum 30ml">เซรั่มบำรุงผิวหน้า Advanced Repair Serum 30ml</h3>
+</div>
+<div class="flex items-center gap-2">
+<button class="flow-card-prompt-btn px-3 py-1 bg-surface-container-high text-on-surface text-xs font-medium rounded hover:bg-surface-variant transition-colors flex items-center gap-1 border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">code</span> Prompt
+                        </button>
+<button class="flow-remove-btn text-outline hover:text-error transition-colors p-1 rounded hover:bg-error-container">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+<!-- Card Specific Overrides -->
+<div class="grid grid-cols-3 xl:grid-cols-6 gap-2 flow-card-select-field">
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>สมจริง</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>สตูดิโอสว่าง</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>ผู้หญิงวัยรุ่น</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>รีวิวสบายๆ</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>ร่าเริง</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0 font-bold text-primary">
+<option value="1">1 คลิป</option>
+<option value="2">2 คลิป</option>
+<option value="5">5 คลิป</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface border border-border-subtle rounded-xl p-4 hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex gap-4 items-start">
+<label class="flow-create-check mt-1 cursor-pointer">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface-cream" type="checkbox">
+</label>
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden border border-border-subtle bg-surface-container-lowest">
+<img alt="Product Image" class="w-full h-full object-cover" data-alt="A clean, highly detailed product photography shot of a minimalist mechanical keyboard with pastel keycaps on a light wood desk, bright soft lighting, crisp focus, high-end e-commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3KKkeUqmPNNkXkhvCvlXdj5Pjqc-XSHRDD5_k7pt7gTUCLW4MTHWQm-euAOq2URSHk9vwFK8mzeOPGIKP75quWV0m3dJZTyezFRc0Xt_XrgeTBm7LJH0nOzkfeC1B_mXkLFIENq42wwBQPtqbLJRmgR1pxZlry3hla3WcQGpvaeqLPqa93FYClBUP1C--rezAqBY9uF7d8zF_r7UZFTWL267cTu4qvMkIoPPPqNS0rLtoK3Qf1csC">
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-1.5 py-0.5 bg-tertiary text-on-tertiary text-[10px] rounded font-bold uppercase tracking-wider">TikTok</span>
+<span class="text-xs font-label-sm text-outline">ID: TK-88124</span>
+</div>
+<h3 class="font-semibold text-on-surface text-sm truncate w-[300px]" title="Mechanical Keyboard Pastel Edition Switch Blue">Mechanical Keyboard Pastel Edition Switch...</h3>
+</div>
+<div class="flex items-center gap-2">
+<button class="flow-card-prompt-btn px-3 py-1 bg-surface-container-high text-on-surface text-xs font-medium rounded hover:bg-surface-variant transition-colors flex items-center gap-1 border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">code</span> Prompt
+                        </button>
+<button class="flow-remove-btn text-outline hover:text-error transition-colors p-1 rounded hover:bg-error-container">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-3 xl:grid-cols-6 gap-2 flow-card-select-field">
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>3D การ์ตูน</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>โต๊ะทำงาน</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>ผู้ชายวัยทำงาน</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>ตื่นเต้น / ขายของ</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0">
+<option>จริงจังน่าเชื่อถือ</option>
+</select>
+<select class="bg-surface-cream border border-border-subtle rounded px-2 py-1 text-xs text-on-surface-variant focus:border-primary focus:ring-0 font-bold text-primary">
+<option value="1">1 คลิป</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Sidebar) -->
+<div class="w-full lg:w-[400px] xl:w-[450px] shrink-0 flex flex-col gap-4">
+<!-- Settings Panel -->
+<div class="bg-surface border border-border-subtle rounded-xl p-4 shadow-sm">
+<div class="flex justify-between items-center mb-4 pb-2 border-b border-border-subtle">
+<h3 class="font-headline-md text-sm font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">settings_b_roll</span>
+                  Google Flow Setting
+                </h3>
+<button class="text-xs bg-surface-container-high text-on-surface px-3 py-1 rounded font-medium border border-outline-variant hover:bg-surface-dim transition-colors" id="saveFlowSettingsBtn">บันทึก</button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="text-xs font-medium text-on-surface-variant mb-1 block">Model เจนภาพ</label>
+<select class="w-full bg-surface-cream border border-border-subtle rounded p-1.5 text-sm focus:border-primary focus:ring-0" id="flowImageModel">
+<option>Imagen 2 (HQ)</option>
+<option>Imagen 2 (Fast)</option>
+</select>
+</div>
+<div>
+<label class="text-xs font-medium text-on-surface-variant mb-1 block">Model เจนวิดีโอ</label>
+<select class="w-full bg-surface-cream border border-border-subtle rounded p-1.5 text-sm focus:border-primary focus:ring-0" id="flowVideoModel">
+<option>Lumiere Standard</option>
+<option>Lumiere Pro</option>
+</select>
+</div>
+<div>
+<label class="text-xs font-medium text-on-surface-variant mb-1 block">ขนาด Aspect</label>
+<select class="w-full bg-surface-cream border border-border-subtle rounded p-1.5 text-sm focus:border-primary focus:ring-0" id="flowAspect">
+<option>9:16 (แนวตั้ง)</option>
+<option>1:1 (จัตุรัส)</option>
+</select>
+</div>
+<div>
+<label class="text-xs font-medium text-on-surface-variant mb-1 block">จำนวนคลิป Default</label>
+<input class="w-full bg-surface-cream border border-border-subtle rounded p-1.5 text-sm focus:border-primary focus:ring-0" id="flowSceneCount" max="10" min="1" type="number" value="1">
+</div>
+</div>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface border border-border-subtle p-3 rounded-xl text-center shadow-sm">
+<div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">ทั้งหมด</div>
+<div class="text-2xl font-label-sm font-bold text-on-surface" id="flowTotalJobs">12</div>
+</div>
+<div class="bg-status-success/10 border border-status-success/30 p-3 rounded-xl text-center shadow-sm">
+<div class="text-[10px] font-bold text-status-success uppercase tracking-wider mb-1">สำเร็จ</div>
+<div class="text-2xl font-label-sm font-bold text-status-success" id="flowDoneJobs">8</div>
+</div>
+<div class="bg-status-error/10 border border-status-error/30 p-3 rounded-xl text-center shadow-sm">
+<div class="text-[10px] font-bold text-status-error uppercase tracking-wider mb-1">ไม่สำเร็จ</div>
+<div class="text-2xl font-label-sm font-bold text-status-error" id="flowFailedJobs">1</div>
+</div>
+</div>
+<!-- Live Log -->
+<div class="bg-tertiary-container rounded-xl overflow-hidden flex flex-col shadow-sm border border-tertiary h-[150px] shrink-0">
+<div class="bg-tertiary px-3 py-1.5 flex justify-between items-center border-b border-on-tertiary-fixed-variant">
+<span class="text-[10px] font-label-sm text-tertiary-fixed-dim uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+                  Live Process Log
+                </span>
+<button class="text-[10px] text-tertiary-fixed hover:text-white transition-colors underline decoration-dotted" data-open-logs="">Open Full Logs</button>
+</div>
+<div class="p-3 font-label-sm text-xs text-on-tertiary overflow-y-auto flex-1 space-y-1" id="flowLiveLogText">
+<div class="text-tertiary-fixed-dim">[10:42:01] เริ่มงาน #FJ-99210-01 เซรั่มบำรุงผิวหน้า...</div>
+<div class="text-secondary-fixed">[10:42:05] กำลังเจนรูป (Imagen 2)</div>
+<div class="text-status-success">[10:42:12] เจนรูปสำเร็จ</div>
+<div class="text-secondary-fixed">[10:42:13] กำลังเจนวิดีโอ (Lumiere)...</div>
+</div>
+</div>
+<!-- Queue Process List -->
+<div class="flex-1 bg-surface border border-border-subtle rounded-xl flex flex-col overflow-hidden shadow-sm">
+<div class="px-4 py-2 border-b border-border-subtle bg-surface-cream flex justify-between items-center">
+<h3 class="font-bold text-sm text-on-surface">Queue Process</h3>
+<button class="text-xs text-on-surface-variant hover:text-primary flex items-center gap-1" id="retryAllFlowJobsBtn">
+<span class="material-symbols-outlined text-[14px]">refresh</span> Retry All
+                </button>
+</div>
+<div class="flex-1 overflow-y-auto p-2 space-y-2 no-scrollbar">
+<!-- Process Item: Running -->
+<div class="border border-border-subtle rounded-lg p-2 flex gap-3 items-center bg-surface-container-lowest">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0 border border-outline-variant">
+<img alt="Gen Image" class="w-full h-full object-cover" data-alt="A clean product shot of a serum bottle, bright lighting, high-end e-commerce aesthetic, generated image result." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJaK92BlwZDyaDkQEAv4uXCOz1ywRxZiEijzrYUPOjLsgDoXHjCUsQmex36jlmNeDK2fqMrMPPZAu2qdTHCjrHsqOUXF0c-Eo7HNvLxIju8741VvK4j1Ipija643Q4QaqW-ZyDAK2N0wV3t5XPFM-eP4RypBIYcBXTyWXTsPnWtnpcL9gqNv2t3XF7ewIoeA79DN0EsmzfJIV_U5DP5Q9UfDDInotO8Tdyo4O45_Wi7FUgwD1oShdy">
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<span class="font-label-sm text-[10px] text-outline">#FJ-99210-01</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-secondary-container text-on-secondary-container">กำลังเจนวิดีโอ</span>
+</div>
+<div class="text-xs font-medium text-on-surface truncate" title="เซรั่มบำรุงผิวหน้า Advanced Repair Serum 30ml">เซรั่มบำรุงผิวหน้า...</div>
+</div>
+<div class="shrink-0 flex gap-1">
+<div class="w-6 h-6 rounded-full border-2 border-border-subtle border-t-primary animate-spin"></div>
+</div>
+</div>
+<!-- Process Item: Completed -->
+<div class="border border-status-success/30 rounded-lg p-2 flex gap-3 items-center bg-status-success/5">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0 border border-status-success/50 relative group cursor-pointer" data-media="" data-media-type="video">
+<img alt="Video Thumbnail" class="w-full h-full object-cover opacity-80" data-alt="A thumbnail of a product review video showing a mechanical keyboard, bright lighting, pastel colors, aesthetic setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCcAssfnpL9i3g-YBJV1FTP3gDepqsV0xGquqS7S4wef6j3AqMp1EXewMOjGUDyS-V1cS822xdqcmL3B76PCJf5DoZeYkiYkkwoQ2KrQaVZhRjHMoz_AdBuAM6OZQCLZRGjXeajkNXfPvhi5KEG9SP9EtX6g97czymIiDLtiWSSWBFVbAvZpcBCbvE03SEZl4FuwgnPlVQ4BqXZS6yX0DP2LjptxOrrsuDhy3n0v4aiVdADyYVJ5cf">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white drop-shadow-md">play_circle</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<span class="font-label-sm text-[10px] text-outline">#FJ-88124-01</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-status-success text-white">Complete</span>
+</div>
+<div class="text-xs font-medium text-on-surface truncate" title="Mechanical Keyboard Pastel Edition">Mechanical Keyboard...</div>
+</div>
+<div class="shrink-0 flex gap-1">
+<button class="p-1 text-outline hover:text-error rounded" data-flow-job-remove="">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Process Item: Failed -->
+<div class="border border-status-error/30 rounded-lg p-2 flex gap-3 items-center bg-status-error/5">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0 border border-status-error/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-status-error opacity-50">broken_image</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<span class="font-label-sm text-[10px] text-outline">#FJ-77332-01</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-status-error text-white">ไม่สำเร็จ</span>
+</div>
+<div class="text-xs font-medium text-on-surface truncate" title="กระเป๋าสะพายข้างแฟชั่น">กระเป๋าสะพายข้าง...</div>
+</div>
+<div class="shrink-0 flex gap-1">
+<button class="p-1 text-primary hover:bg-surface-variant rounded" data-flow-job-retry="" title="Retry">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Hidden JSON Debug detail as requested by spec -->
+<details class="hidden" data-debug-json="">
+<summary>JSON Debug</summary>
+<pre class="text-xs bg-gray-100 p-2"></pre>
+</details>
+</div>
+</main>
+</div>
+<!-- Placeholders for Modals (Hidden by default, structure provided per spec) -->
+<!-- Check Prompt Modal -->
+<div class="fixed inset-0 bg-black/50 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm" id="flowPromptModal">
+<div class="bg-surface rounded-xl shadow-2xl w-full max-w-2xl flex flex-col max-h-[90vh] border border-border-subtle">
+<div class="flex justify-between items-center p-4 border-b border-border-subtle">
+<h3 class="font-headline-md font-bold text-on-surface">Prompt Preview</h3>
+<button class="text-outline hover:text-error p-1 rounded-full hover:bg-error-container transition-colors" data-flow-prompt-close="">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 overflow-y-auto flex-1 space-y-6">
+<div class="flex gap-4 items-center">
+<div class="w-16 h-16 rounded bg-surface-container shrink-0 border border-border-subtle"></div>
+<div>
+<div class="font-bold text-sm text-on-surface">Product Name</div>
+<div class="text-xs text-on-surface-variant mt-1 flex gap-2">
+<span class="bg-surface-container-high px-2 py-0.5 rounded">สมจริง</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded">สตูดิโอสว่าง</span>
+</div>
+</div>
+</div>
+<div>
+<label class="text-xs font-bold text-on-surface-variant uppercase mb-2 block">Prompt เจนรูป</label>
+<textarea class="w-full h-24 bg-surface-cream border border-border-subtle rounded-lg p-3 text-sm font-label-sm font-medium focus:border-primary focus:ring-0 text-on-surface" readonly=""></textarea>
+</div>
+<div>
+<label class="text-xs font-bold text-on-surface-variant uppercase mb-2 block">Prompt เจนวิดีโอ</label>
+<textarea class="w-full h-24 bg-surface-cream border border-border-subtle rounded-lg p-3 text-sm font-label-sm font-medium focus:border-primary focus:ring-0 text-on-surface" readonly=""></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Logs Modal -->
+<div class="fixed inset-0 bg-black/50 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm" id="logsModal">
+<div class="bg-tertiary rounded-xl shadow-2xl w-full max-w-4xl flex flex-col h-[80vh] border border-outline">
+<div class="flex justify-between items-center p-4 border-b border-on-tertiary-fixed-variant">
+<h3 class="font-headline-md font-bold text-on-tertiary flex items-center gap-2">
+<span class="material-symbols-outlined">terminal</span> System Logs
+        </h3>
+<div class="flex gap-2">
+<button class="text-tertiary-fixed hover:text-white px-3 py-1 rounded text-sm border border-outline-variant hover:bg-on-tertiary-fixed-variant transition-colors" data-refresh-logs="">Refresh</button>
+<button class="text-error hover:text-white px-3 py-1 rounded text-sm border border-error hover:bg-error transition-colors" data-clear-logs="">Clear</button>
+<button class="text-outline hover:text-white p-1 ml-2" data-close-logs="">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<div class="p-4 overflow-y-auto flex-1 font-label-sm text-sm text-tertiary-fixed bg-tertiary-container">
+<!-- Log content goes here -->
+</div>
+</div>
+</div>
+<!-- Media Lightbox -->
+<div class="fixed inset-0 bg-black/90 z-[110] hidden flex flex-col" id="flowMediaLightbox">
+<div class="flex justify-end p-4">
+<button class="text-white hover:text-error p-2" data-flow-media-close="">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+<div class="flex-1 flex items-center justify-center p-4">
+<video autoplay="" class="max-w-full max-h-full rounded-lg shadow-2xl bg-black border border-outline-variant" controls="" playsinline="" preload="metadata"></video>
+</div>
+<div class="p-4 text-center">
+<button class="text-sm font-medium text-white underline hover:text-primary-fixed" data-flow-media-open="">Open File in Folder</button>
+</div>
+</div>
+
+
+</body></html>

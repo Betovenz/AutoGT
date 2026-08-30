@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoGT Pro — Unified Interface V3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="เมนูหลัก">
+      <div class="brand-row">
+        <div class="brand-mark">A</div>
+        <div class="brand-copy"><strong>AutoGT</strong><span>Pro</span></div>
+        <small>v3</small>
+      </div>
+
+      <nav class="primary-nav">
+        <div class="nav-group">
+          <span class="nav-label">ภาพรวม</span>
+          <button class="nav-item" data-route="dashboard"><i>⌂</i><span>Dashboard</span></button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">โหมดงาน</span>
+          <button class="nav-item" data-route="tiktok/overview" data-mode="tiktok"><i class="mode-icon tiktok">T</i><span>TikTok</span><b data-count="tiktok">3</b></button>
+          <button class="nav-item" data-route="shopee/overview" data-mode="shopee"><i class="mode-icon shopee">S</i><span>Shopee</span><b data-count="shopee">2</b></button>
+          <button class="nav-item" data-route="story/projects" data-mode="story"><i class="mode-icon story">✦</i><span>Create Story</span><b data-count="story">1</b></button>
+          <button class="nav-item" data-route="adb/overview" data-mode="adb"><i class="mode-icon adb">A</i><span>ADB Manager</span><b data-count="adb">1</b></button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">การทำงาน</span>
+          <button class="nav-item" data-route="workflow"><i>☷</i><span>Workflow</span><b>9</b></button>
+          <button class="nav-item" data-route="outputs"><i>□</i><span>ไฟล์ผลลัพธ์</span></button>
+          <button class="nav-item" data-route="accounts"><i>♙</i><span>บัญชีและช่องทาง</span></button>
+        </div>
+        <div class="nav-group nav-system">
+          <span class="nav-label">ระบบ</span>
+          <button class="nav-item" data-route="logs"><i>≡</i><span>Logs</span><b class="danger-count">2</b></button>
+          <button class="nav-item" data-route="settings/general" data-mode="settings"><i>⚙</i><span>การตั้งค่า</span></button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="plan-card">
+          <div><strong>Pro Workspace</strong><span>เครดิต 1,240 / 2,000</span></div>
+          <div class="mini-meter"><span style="width:62%"></span></div>
+        </div>
+        <div class="user-card"><span class="avatar">NC</span><div><strong>Nattawat C.</strong><small>Administrator</small></div><span>⌄</span></div>
+      </div>
+    </aside>
+
+    <section class="workspace-shell">
+      <header class="topbar">
+        <div class="worker-status"><span class="live-dot"></span><strong>Background Worker</strong><span>ทำงาน</span></div>
+        <div class="top-counter"><span class="dot purple"></span>กำลังรัน <strong>7</strong></div>
+        <div class="top-counter"><span class="dot amber"></span>รอคิว <strong>9</strong></div>
+        <div class="top-spacer"></div>
+        <div class="resource-pill">CPU 28% · RAM 46% · GPU 37%</div>
+        <button class="status-button" data-action="check-extension"><span class="live-dot"></span>Extension เชื่อมต่อ</button>
+        <button class="icon-button" data-action="open-notifications" aria-label="การแจ้งเตือน">◉<b>3</b></button>
+      </header>
+
+      <main class="main-area">
+        <header class="page-head">
+          <div>
+            <div class="breadcrumb" id="breadcrumb">AutoGT Pro</div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageDescription"></p>
+          </div>
+          <div class="page-actions" id="pageActions"></div>
+        </header>
+        <nav class="section-tabs" id="sectionTabs" aria-label="เมนูภายในโหมด" hidden></nav>
+        <div class="screen" id="screen" aria-live="polite"></div>
+      </main>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="command-palette" id="commandPalette" hidden>
+    <div class="command-dialog">
+      <input id="commandSearch" type="search" placeholder="ค้นหาหน้า งาน หรือคำสั่ง...">
+      <div id="commandResults"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
