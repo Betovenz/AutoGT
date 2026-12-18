@@ -83,10 +83,10 @@ def aspect_value(value):
 
 
 def image_model_value(value, labs_generate):
-    text = first_text(value, getattr(labs_generate, "DEFAULT_IMAGE_MODEL", "NARWHAL"))
+    text = first_text(value, getattr(labs_generate, "DEFAULT_IMAGE_MODEL", "BELUGA"))
     lower = text.lower()
-    if "nano" in lower or "banana" in lower:
-        return "NARWHAL"
+    if "nano" in lower or "banana" in lower or lower == "narwhal":
+        return "BELUGA"
     if "imagen 4" in lower:
         return "IMAGEN_4"
     if "imagen 3" in lower:
@@ -132,14 +132,18 @@ async def upload_reference_image(client, *, access_token, project_id, image_sour
 
 
 def video_model_value(value):
-    text = first_text(value, "veo_3_1_i2v_lite")
+    text = first_text(value, "veo_3_1_r2v_lite_low_priority")
     lower = text.lower()
     if "lite" in lower:
-        return "veo_3_1_i2v_lite"
+        return "veo_3_1_r2v_lite_low_priority"
     if "quality" in lower or "20" in lower:
-        return "veo_3_1_i2v"
+        return "veo_3_1_r2v_lite"
     if "standard" in lower or "10" in lower:
-        return "veo_3_1_i2v"
+        return "veo_3_1_r2v_lite"
+    if text in ("veo_3_1_i2v_lite_low_priority",):
+        return "veo_3_1_r2v_lite_low_priority"
+    if text in ("veo_3_1_i2v_lite", "veo_3_1_i2v"):
+        return "veo_3_1_r2v_lite"
     return text
 
 
@@ -291,7 +295,7 @@ async def run(payload):
             raise RuntimeError("Flow extend needs the previous clip mediaId.")
         if not scene_id:
             raise RuntimeError("Flow extend needs the previous clip sceneId.")
-        extend_model = getattr(labs_generate, "VIDEO_EXTEND_MODEL", "veo_3_1_extension_lite")
+        extend_model = getattr(labs_generate, "VIDEO_EXTEND_MODEL", "veo_3_1_extension_lite_low_priority")
         trace(
             "Flow bridge: extending video",
             projectId=project_id,
